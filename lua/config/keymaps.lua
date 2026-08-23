@@ -53,6 +53,20 @@ map("n", "<leader>fb", "<cmd>FzfLua buffers<cr>", { desc = "Buffers" })
 map("n", "<leader>fr", "<cmd>FzfLua oldfiles<cr>", { desc = "Recent Files" })
 map("n", "<leader>fR", "<cmd>FzfLua resume<cr>", { desc = "Resume Last Search" })
 
+-- Pickers: editor objects
+map("n", "<leader>fl", "<cmd>FzfLua blines<cr>", { desc = "Search Buffer Lines" })
+map("n", "<leader>fq", "<cmd>FzfLua quickfix<cr>", { desc = "Quickfix List" })
+map("n", "<leader>fh", "<cmd>FzfLua helptags<cr>", { desc = "Help Tags" })
+map("n", "<leader>fk", "<cmd>FzfLua keymaps<cr>", { desc = "Keymaps" })
+map("n", "<leader>fc", "<cmd>FzfLua commands<cr>", { desc = "Commands" })
+map("n", "<leader>f:", "<cmd>FzfLua command_history<cr>", { desc = "Command History" })
+map("n", "<leader>fm", "<cmd>FzfLua marks<cr>", { desc = "Marks" })
+
+-- Git
+map("n", "<leader>gc", "<cmd>FzfLua git_commits<cr>", { desc = "Git Commits" })
+map("n", "<leader>gb", "<cmd>FzfLua git_bcommits<cr>", { desc = "Git Buffer Commits" })
+map("n", "<leader>gS", "<cmd>FzfLua git_status<cr>", { desc = "Git Status" })
+
 -- Terminal
 map("n", "<leader>tt", terminal.toggle_split, { desc = "Toggle Terminal (split)" })
 map("n", "<leader>tf", terminal.toggle_float, { desc = "Toggle Terminal (float)" })
