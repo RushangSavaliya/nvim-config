@@ -52,6 +52,5 @@ vim.lsp.enable({
 	"ts_ls",
 	"emmet_language_server",
 	"clangd",
-	"intelephense",
 	"jdtls",
 })

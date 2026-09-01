@@ -36,8 +36,6 @@ return {
 				"luau",
 				"mermaid",
 				"meson",
-				"php",
-				"php_only",
 				"python",
 				"toml",
 				"yaml",
@@ -45,7 +43,6 @@ return {
 				"typescript",
 				"tsx",
 				"scss",
-				"phpdoc",
 				"luadoc",
 			}
 

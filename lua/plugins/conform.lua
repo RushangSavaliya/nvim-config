@@ -95,7 +95,6 @@ return {
 				bash = { "shfmt" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
-				php = { "php-cs-fixer" },
 			},
 
 			format_on_save = {

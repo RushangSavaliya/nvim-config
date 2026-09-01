@@ -25,7 +25,6 @@ return {
 				"typescript-language-server",
 				"emmet-language-server",
 				"clangd",
-				"intelephense",
 				-- Formatters
 				"stylua",
 				-- Treesitter CLI (used by nvim-treesitter to build parsers)
@@ -33,7 +32,6 @@ return {
 				"ruff",
 				"prettier",
 				"clang-format",
-				"php-cs-fixer",
 				"shfmt",
 			},
 			auto_update = false,
