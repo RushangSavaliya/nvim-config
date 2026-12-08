@@ -1,5 +1,6 @@
 local map = vim.keymap.set
 local terminal = require("core.terminal")
+local cpp_runner = require("core.cpp_runner")
 
 -- Better defaults -----------------------------------------------------
 map("n", "Y", "y$", { desc = "Yank to end of line" })
@@ -70,6 +71,7 @@ map("n", "<leader>gS", "<cmd>FzfLua git_status<cr>", { desc = "Git Status" })
 -- Terminal
 map("n", "<leader>tt", terminal.toggle_split, { desc = "Toggle Terminal (split)" })
 map("n", "<leader>tf", terminal.toggle_float, { desc = "Toggle Terminal (float)" })
+map("n", "<leader>r", cpp_runner.run, { desc = "Compile and Run C++ File" })
 
 -- Terminal mode
 map("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit Terminal Mode" })

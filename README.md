@@ -1,121 +1,175 @@
-# Neovim configuration
+# Neovim config
 
-A modular Neovim setup using `lazy.nvim`, built-in Neovim LSP, Tree-sitter, Blink completion, and Conform formatting.
+A modular Neovim setup for **Neovim 0.11+** with LSP, completion, formatting, Tree-sitter, and a one-key runner for standalone C++ files.
 
-## Layout
+## TL;DR
 
-```text
-.
-├── init.lua                     # Entry point and leader keys
-├── .clang-format                # C/C++ formatting style
-├── lazy-lock.json               # Locked plugin revisions
-├── after/ftplugin/              # Per-filetype indentation overrides
-├── lsp/                         # Neovim LSP server definitions
-├── lua/
-│   ├── core/                    # Options, mappings, autocmds, LSP, terminal, lazy.nvim
-│   └── plugins/                 # Plugin specs grouped by purpose
-│       ├── completion/
-│       ├── editor/
-│       ├── git/
-│       ├── lsp/
-│       ├── navigation/
-│       ├── syntax/
-│       └── ui/
-└── resources/java/              # JDTLS Java formatter profile
-```
+| Do this | Shortcut / command |
+| --- | --- |
+| Run the current `.cpp` file | **`<Space>r`** |
+| Toggle terminal split / float | `<Space>tt` / `<Space>tf` |
+| Find files / search text | `<Space>ff` / `<Space>fg` |
+| Format current file | `<Space>cf` |
 
-## Fresh install on Arch Linux
+**Leader key:** Space. Open a file, press the shortcut.
 
-### 1. Install system dependencies
+## All configured keybindings
+
+`<leader>` means Space. LSP mappings appear only when a language server is attached; Java and Git mappings are also buffer-specific. The plugin sections list this config's custom mappings; plugin defaults remain available too.
+
+<details>
+<summary>General editing and navigation</summary>
+
+| Mode | Key | Action |
+| --- | --- | --- |
+| Normal | `Y` | Yank to end of line |
+| Normal | `n` / `N` | Next / previous search result, centered |
+| Normal | `*` / `#` | Search word under cursor forward / backward |
+| Insert | `jj` / `jk` | Escape to Normal mode |
+| Visual | `J` / `K` | Move selection down / up |
+| Normal | `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Move to left / bottom / top / right window |
+| Normal | `<C-Up>` / `<C-Down>` | Increase / decrease window height |
+| Normal | `<C-Left>` / `<C-Right>` | Decrease / increase window width |
+| Normal | `<leader>wv` / `<leader>ws` | Vertical / horizontal split |
+| Normal | `<leader>wq` | Close current window |
+| Normal | `<leader>w=` | Equalize window sizes |
+| Normal | `[b` / `]b` | Previous / next buffer |
+| Normal | `<leader>bd` | Delete current buffer |
+| Normal | `<leader>hh` | Clear search highlight |
+| Normal | `[q` / `]q` | Previous / next quickfix entry |
+
+</details>
+
+<details>
+<summary>Find, search, and Git</summary>
+
+| Mode | Key | Action |
+| --- | --- | --- |
+| Normal | `<leader>ff` | Find files |
+| Normal | `<leader>fg` | Search text in files |
+| Normal | `<leader>fw` | Search word under cursor across files |
+| Visual | `<leader>fW` | Search selected text across files |
+| Normal | `<leader>fb` | Find buffers |
+| Normal | `<leader>fr` | Recent files |
+| Normal | `<leader>fR` | Resume last picker |
+| Normal | `<leader>fl` | Search lines in current buffer |
+| Normal | `<leader>fq` | Quickfix list |
+| Normal | `<leader>fh` | Help tags |
+| Normal | `<leader>fk` | Browse keymaps |
+| Normal | `<leader>fc` | Browse commands |
+| Normal | `<leader>f:` | Command history |
+| Normal | `<leader>fm` | Browse marks |
+| Normal | `<leader>gc` | Git commits |
+| Normal | `<leader>gb` | Git commits for current file |
+| Normal | `<leader>gS` | Git status |
+| Normal, Git buffer | `]c` / `[c` | Next / previous changed hunk |
+| Normal, Git buffer | `<leader>gp` | Preview hunk |
+| Normal, Git buffer | `<leader>gs` | Stage hunk |
+| Normal, Git buffer | `<leader>gu` | Unstage hunk |
+| Normal, Git buffer | `<leader>gr` | Reset hunk |
+| Normal, Git buffer | `<leader>gd` | Diff current file |
+
+</details>
+
+<details>
+<summary>Terminal, scrolling, and file browser</summary>
+
+| Mode | Key | Action |
+| --- | --- | --- |
+| Normal | `<leader>tt` / `<leader>tf` | Toggle terminal split / float |
+| Normal | `<leader>r` | Compile and run current `.cpp` file |
+| Terminal | `<Esc>` | Leave Terminal mode |
+| Normal, terminal buffer | `q` | Close terminal window |
+| Normal | `<C-u>` / `<C-d>` | Smooth half-page scroll up / down; center cursor |
+| Visual | `<C-u>` / `<C-d>` | Smooth half-page scroll up / down |
+| Normal, Visual | `<C-b>` / `<C-f>` | Smooth full-page scroll up / down |
+| File browser | `-` | Open parent directory |
+| Oil | `g?` | Show Oil help |
+| Oil | `<C-p>` | Preview entry |
+| Oil | `<C-s>` | Open entry |
+| Oil | `<C-v>` | Open entry in vertical split |
+| Oil | `<C-t>` | Open entry in new tab |
+| Oil | `~` | Change directory for current tab |
+| Oil | `<leader>od` | Open entry externally |
+
+</details>
+
+<details>
+<summary>LSP and Java</summary>
+
+These are available only in buffers with the matching language server attached.
+
+| Mode | Key | Action |
+| --- | --- | --- |
+| Normal | `gd` / `gD` | Go to definition / declaration |
+| Normal | `gi` | Go to implementation |
+| Normal | `gr` | Find references |
+| Normal | `K` | Hover documentation |
+| Normal | `<leader>rn` | Rename symbol |
+| Normal, Visual | `<leader>ca` | Code action |
+| Normal | `<leader>cf` | Format buffer |
+| Normal | `<leader>cs` | Document symbols |
+| Normal | `<leader>cS` | Workspace symbols |
+| Normal | `<leader>cd` | Diagnostics in document |
+| Normal | `<leader>cD` | Diagnostics in workspace |
+| Normal | `<leader>D` | Show diagnostic on current line |
+| Normal | `[d` / `]d` | Previous / next diagnostic |
+| Normal | `<leader>ui` | Toggle inlay hints |
+| Normal, Java | `<A-o>` | Organize imports |
+
+</details>
+
+## Install
+
+On Arch Linux:
 
 ```sh
-sudo pacman -Syu
 sudo pacman -S --needed neovim git base-devel curl wget unzip tar gzip nodejs npm jdk-openjdk fzf ripgrep fd
 ```
 
-This configuration needs **Neovim 0.11 or newer** (`vim.lsp.config`/`vim.lsp.enable` are used). Check the installed version with `nvim --version`.
-
-The packages above provide:
-
-- Git and download/archive tools for lazy.nvim and Mason.
-- `base-devel` (including a C compiler) for native Tree-sitter parser builds.
-- Node.js and npm for Mason-managed language servers and tools distributed through npm.
-- A JDK for Java projects and JDTLS. Current JDTLS releases require **Java 21 or newer**; `jdk-openjdk` from current Arch repositories should meet this. Check with `java -version`.
-- `fzf`, `ripgrep`, and `fd` for the configured Fzf-Lua pickers.
-
-If you use multiple JDKs, make sure Java 21+ is the runtime available on `PATH` when Neovim starts. A project may use a different Java version for compilation.
-
-### 2. Clone this configuration
-
-For a fresh install, clone it directly to Neovim's config directory:
-
-```sh
-git clone https://github.com/RushangSavaliya/nvim-config.git ~/.config/nvim
-```
-
-If `~/.config/nvim` already exists, back it up or move it aside before cloning; do not clone over an existing directory you want to keep.
-
-### 3. First Neovim launch
-
-```sh
-nvim
-```
-
-On first launch, `lua/core/lazy.lua` bootstraps lazy.nvim, which clones the plugins declared under `lua/plugins/`. Tree-sitter parsers and Mason tools also need to be downloaded, so the first start can take a while and requires network access.
-
-The config asks Mason Tool Installer to install its configured tools on startup. If any are still missing after the first launch, run this inside Neovim and wait for it to finish:
+Then start Neovim. Plugins are installed on first launch. If Mason tools are missing, run:
 
 ```vim
 :MasonToolsInstall
 ```
 
-Then restart Neovim. If Tree-sitter parser installation was attempted before `tree-sitter-cli` finished installing, the restart lets the parser bootstrap complete.
+Restart Neovim when it finishes. Check setup with `:checkhealth`.
 
-### 4. Check the setup
+> Requires Neovim 0.11 or newer. Java support needs Java 21+ on `PATH`.
 
-Useful commands inside Neovim:
+## Run a single C++ file
 
-```vim
-:Lazy
-:Lazy sync
-:Mason
-:MasonToolsInstall
-:checkhealth
-:checkhealth mason
-:ConformInfo
+1. Open a `.cpp` file with a `main()` function.
+2. Press **`<Space>r`**.
+
+It saves the file, compiles with `g++ -std=c++23 -Wall -Wextra`, and runs in a terminal split. The run directory is the source file's folder; the temporary executable is removed afterward. Press `Ctrl-w k` to return to the code.
+
+**Needs:** `g++` on `PATH` (provided by Arch's `base-devel`). This runner is for standalone files, not multi-file projects.
+
+## What's included
+
+- **Languages:** C/C++, Lua, Bash, CSS, HTML, JavaScript, Java, JSON, Python
+- **LSP:** clangd, Lua, Python, HTML/CSS, JSON, Java, Emmet
+- **Completion:** Blink (LSP, buffer, and path suggestions; not AI)
+- **Formatting:** Conform, clang-format, Stylua, Ruff, Prettier, shfmt
+- **Search:** Fzf-Lua, ripgrep, fd
+
+Mason manages the language servers and formatters listed in `lua/core/lsp.lua` and `lua/plugins/lsp/mason.lua`.
+
+## Config map
+
+```text
+init.lua                 Entry point and leader key
+lua/core/                Options, keymaps, terminal, LSP, autocmds
+lua/plugins/             Plugin settings
+lsp/                     Language-server definitions
+after/ftplugin/          Per-language settings
+.clang-format            C/C++ formatting style
+resources/java/          Java formatter profile
 ```
 
-`:Lazy` manages plugins, `:Mason` shows external tools, and `:ConformInfo` shows formatters for the current buffer.
+## Style notes
 
-Open a project directory (rather than only an individual file) for the best LSP results. C/C++ projects should provide `compile_commands.json` or `compile_flags.txt` for accurate include paths and compiler options.
-
-## Tools managed by Mason
-
-Mason Tool Installer is configured to manage these packages:
-
-- **Language servers:** `lua-language-server`, `jdtls`, `basedpyright`, `html-lsp`, `css-lsp`, `json-lsp`, `emmet-language-server`, `clangd`
-- **Formatters/build tooling:** `stylua`, `tree-sitter-cli`, `ruff`, `prettier`, `clang-format`, `shfmt`
-
-`jdtls` needs a Java 21+ runtime on `PATH`. Native Tree-sitter parsers are built locally, which is why a compiler and `base-devel` are included above.
-
-## Enabled language support
-
-Tree-sitter parsers are configured for C, Lua, Bash, C++, CSS, desktop entry files, Gitignore, HTML, JavaScript, Java, JSON, and Python. LSP support is configured for Lua, Python, HTML, CSS, JSON/JSONC, Java, and C/C++; Emmet is also enabled for supported markup buffers.
-
-Blink completion is **not AI-based**. It combines LSP completions with local buffer and filesystem-path suggestions. JavaScript has buffer/path and applicable Emmet suggestions; a TypeScript language server was intentionally removed and is not installed or enabled.
-
-## Formatting and indentation
-
-- The general editor default is **8-column real tabs**.
-- Python uses **8-column spaces**; Gitignore uses spaces so pressing Tab does not insert a literal tab into a pattern.
-- Lua uses Stylua with 8-column tabs. C/C++ use the root `.clang-format` file. Java uses `resources/java/eclipse-java-8tab.xml` through JDTLS.
-- Prettier is configured to use 8-column tabs for its configured filetypes; Ruff uses 8-column spaces for Python; `shfmt` handles shell files.
-- Conform formats on save. Java formatting is supplied by JDTLS; C/C++ use `clang-format`.
-
-The Python indentation width is intentionally 8 to match this setup; the usual Python convention is 4 spaces.
-
-## Optional
-
-- Install and select a Nerd Font in your terminal if you want the file icons from `nvim-web-devicons` to display correctly.
-- The system clipboard option is disabled by default. If you enable it in `lua/core/options.lua`, install a clipboard provider for your session (for example `wl-clipboard` on Wayland).
-- Install the compiler/build tools required by each project. `clangd` works best with a generated `compile_commands.json`; this config does not build projects for you.
+- Default indentation is **8-column tabs**; filetypes may override it.
+- C/C++ formatting uses `.clang-format`; formatting runs on save.
+- C/C++ project LSP works best with `compile_commands.json` or `compile_flags.txt`.
