@@ -1,5 +1,5 @@
 local map = vim.keymap.set
-local terminal = require("config.terminal")
+local terminal = require("core.terminal")
 
 -- Better defaults -----------------------------------------------------
 map("n", "Y", "y$", { desc = "Yank to end of line" })

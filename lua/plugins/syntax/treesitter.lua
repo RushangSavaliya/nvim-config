@@ -15,11 +15,6 @@ return {
 				-- Bundled with nvim, but listed for clarity
 				"c",
 				"lua",
-				"markdown",
-				"markdown_inline",
-				"query",
-				"vim",
-				"vimdoc",
 				-- Installed
 				"bash",
 				"cpp",
@@ -27,23 +22,10 @@ return {
 				"desktop",
 				"gitignore",
 				"html",
-				"hyprlang",
-				"ini",
 				"javascript",
 				"java",
 				"json",
-				"kdl",
-				"luau",
-				"mermaid",
-				"meson",
 				"python",
-				"toml",
-				"yaml",
-				"zsh",
-				"typescript",
-				"tsx",
-				"scss",
-				"luadoc",
 			}
 
 			-- No-op if already installed; bootstraps missing parsers on fresh setups

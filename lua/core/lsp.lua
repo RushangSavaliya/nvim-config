@@ -35,7 +35,7 @@ vim.lsp.config("jdtls", {
 			format = {
 				enabled = true,
 				settings = {
-					url = "file://" .. vim.fn.stdpath("config") .. "/java/eclipse-java-8tab.xml",
+					url = "file://" .. vim.fn.stdpath("config") .. "/resources/java/eclipse-java-8tab.xml",
 					profile = "Java8Tabs",
 				},
 			},
@@ -46,10 +46,9 @@ vim.lsp.config("jdtls", {
 vim.lsp.enable({
 	"lua_ls",
 	"basedpyright",
-	"luau_lsp",
 	"html",
 	"cssls",
-	"ts_ls",
+	"jsonls",
 	"emmet_language_server",
 	"clangd",
 	"jdtls",

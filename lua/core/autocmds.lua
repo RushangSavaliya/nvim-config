@@ -28,7 +28,7 @@ autocmd("TermOpen", {
 		vim.bo.buflisted = false
 		vim.bo.bufhidden = "hide"
 		vim.keymap.set("n", "q", function()
-			require("config.terminal").close()
+			require("core.terminal").close()
 		end, { buffer = true, desc = "Close terminal window" })
 	end,
 })

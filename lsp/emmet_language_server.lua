@@ -1,5 +1,5 @@
 return {
 	cmd = { "emmet-language-server", "--stdio" },
-	filetypes = { "html", "css", "scss", "less", "javascriptreact", "typescriptreact" },
+	filetypes = { "html", "css", "less", "javascriptreact" },
 	root_markers = { ".git" },
 }

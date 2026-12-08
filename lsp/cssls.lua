@@ -1,5 +1,5 @@
 return {
 	cmd = { "vscode-css-language-server", "--stdio" },
-	filetypes = { "css", "scss", "less" },
+	filetypes = { "css", "less" },
 	root_markers = { ".git" },
 }

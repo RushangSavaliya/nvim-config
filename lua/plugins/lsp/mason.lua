@@ -17,12 +17,11 @@ return {
 			ensure_installed = {
 				-- LSP servers
 				"lua-language-server",
-				"luau-lsp",
 				"jdtls",
 				"basedpyright",
 				"html-lsp",
 				"css-lsp",
-				"typescript-language-server",
+				"json-lsp",
 				"emmet-language-server",
 				"clangd",
 				-- Formatters
