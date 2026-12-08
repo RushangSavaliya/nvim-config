@@ -106,7 +106,7 @@ These are available only in buffers with the matching language server attached.
 | Normal | `gr` | Find references |
 | Normal | `K` | Hover documentation |
 | Normal | `<leader>rn` | Rename symbol |
-| Normal, Visual | `<leader>ca` | Code action |
+| Normal, Visual | `<leader>ca` | Show/apply LSP code actions and suggested fixes (e.g. clangd's `std::println` fix) |
 | Normal | `<leader>cf` | Format buffer |
 | Normal | `<leader>cs` | Document symbols |
 | Normal | `<leader>cS` | Workspace symbols |

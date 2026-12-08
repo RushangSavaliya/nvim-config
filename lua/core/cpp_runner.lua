@@ -58,8 +58,7 @@ function M.run()
 	local quoted_source = vim.fn.shellescape(source)
 	local quoted_output = vim.fn.shellescape(output)
 	local command = table.concat({
-		"g++ -std=c++23 -Wall -Wextra " .. quoted_source .. " -o " .. quoted_output,
-		"&& " .. quoted_output,
+		"g++ -std=c++23 -Wall -Wextra " .. quoted_source .. " -o " .. quoted_output .. " && " .. quoted_output,
 		"status=$?; rm -f " .. quoted_output .. "; exit $status",
 	}, "\n")
 
