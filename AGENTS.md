@@ -13,7 +13,7 @@
 
 - Neovim 0.11+ config, written in Lua and organized by feature under `lua/core/` and `lua/plugins/`.
 - The leader key is Space (`init.lua`). Core keymaps live in `lua/core/keymaps.lua`; terminal helpers live in `lua/core/terminal.lua`.
-- Which-key is configured in `lua/plugins/ui/which-key.lua`; pausing briefly after Space shows available leader mappings. Give custom mappings descriptions so they appear in the popup.
+- Which-key is configured in `lua/plugins/ui/which-key.lua` with grouped leader menus; pausing briefly after Space shows available mappings, and `<leader>?` shows buffer-local mappings. Keep group labels aligned with `lua/core/keymaps.lua` and give custom mappings descriptions.
 - Follow nearby style (tabs for indentation) and prefer small, targeted edits. Preserve existing user changes; do not reset or discard work.
 - Update `README.md` when a user-facing shortcut or workflow changes.
 - For Lua edits, run a headless Lua load/syntax check when practical, then run `git diff --check`.

@@ -13,8 +13,9 @@ A modular Neovim setup for **Neovim 0.11+** with LSP, completion, formatting, Tr
 | Find files / search text | `<Space>ff` / `<Space>fg` |
 | Format current file | `<Space>cf` |
 | Show available shortcuts | Press **Space**, then pause briefly |
+| Show buffer-specific shortcuts | `<Space>?` |
 
-**Leader key:** Space. Open a file, press the shortcut. Pause after Space to see available leader shortcuts.
+**Leader key:** Space. Pause after Space to browse grouped shortcuts; press `<Space>?` to show only shortcuts local to the current buffer.
 
 ## All configured keybindings
 
@@ -38,6 +39,7 @@ A modular Neovim setup for **Neovim 0.11+** with LSP, completion, formatting, Tr
 | Normal | `<leader>w=` | Equalize window sizes |
 | Normal | `[b` / `]b` | Previous / next buffer |
 | Normal | `<leader>bd` | Delete current buffer |
+| Normal | `<leader>?` | Show buffer-local shortcuts in Which-key |
 | Normal | `<leader>hh` | Clear search highlight |
 | Normal | `[q` / `]q` | Previous / next quickfix entry |
 
