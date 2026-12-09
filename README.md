@@ -6,12 +6,15 @@ A modular Neovim setup for **Neovim 0.11+** with LSP, completion, formatting, Tr
 
 | Do this | Shortcut / command |
 | --- | --- |
-| Run the current `.cpp` file | **`<Space>r`** |
+| Run the current standalone `.cpp` file | **`<Space>r`** |
+| Build a CMake project | **`<Space>mb`** |
+| Build and run a CMake target | **`<Space>mr`** |
 | Toggle terminal split / float | `<Space>tt` / `<Space>tf` |
 | Find files / search text | `<Space>ff` / `<Space>fg` |
 | Format current file | `<Space>cf` |
+| Show available shortcuts | Press **Space**, then pause briefly |
 
-**Leader key:** Space. Open a file, press the shortcut.
+**Leader key:** Space. Open a file, press the shortcut. Pause after Space to see available leader shortcuts.
 
 ## All configured keybindings
 
@@ -77,7 +80,9 @@ A modular Neovim setup for **Neovim 0.11+** with LSP, completion, formatting, Tr
 | Mode | Key | Action |
 | --- | --- | --- |
 | Normal | `<leader>tt` / `<leader>tf` | Toggle terminal split / float |
-| Normal | `<leader>r` | Compile and run current `.cpp` file |
+| Normal | `<leader>r` | Compile and run current standalone `.cpp` file |
+| Normal | `<leader>mb` | Configure and build the current CMake project |
+| Normal | `<leader>mr` | Configure, build, and run a CMake executable target |
 | Terminal | `<Esc>` | Leave Terminal mode |
 | Normal, terminal buffer | `q` | Close terminal window |
 | Normal | `<C-u>` / `<C-d>` | Smooth half-page scroll up / down; center cursor |
@@ -146,6 +151,40 @@ It saves the file, compiles with `g++ -std=c++23 -Wall -Wextra`, and runs in a t
 
 **Needs:** `g++` on `PATH` (provided by Arch's `base-devel`). This runner is for standalone files, not multi-file projects.
 
+## Qt / CMake C++ projects
+
+Open any source file inside a project containing `CMakeLists.txt`:
+
+- **`<Space>mb`** or `:CMakeBuild` configures into `build/` and builds the project.
+- **`<Space>mr`** or `:CMakeRun [target]` configures, builds, and runs an executable. With no target argument, it uses the project directory name; pass the CMake executable target when its name differs, e.g. `:CMakeRun my_app`.
+
+The runner enables CMake's `compile_commands.json` export. For clangd to pick up Qt include paths and compile flags, add this `.clangd` file at the project root (or merge the setting into an existing one):
+
+```yaml
+CompileFlags:
+  CompilationDatabase: build
+```
+
+A minimal Qt 6 Widgets CMake setup looks like this:
+
+```cmake
+cmake_minimum_required(VERSION 3.21)
+project(my_app LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+qt_standard_project_setup()
+
+qt_add_executable(my_app
+    main.cpp
+)
+target_link_libraries(my_app PRIVATE Qt6::Widgets)
+```
+
+On Arch, the Qt Widgets development files come from `qt6-base`; `cmake`, `clangd`, and a C++ compiler are also required. The CMake runner uses the default generator and keeps the existing `<Space>r` standalone-file workflow unchanged.
+
 ## What's included
 
 - **Languages:** C/C++, Lua, Bash, CSS, HTML, JavaScript, Java, JSON, Python
@@ -160,7 +199,7 @@ Mason manages the language servers and formatters listed in `lua/core/lsp.lua` a
 
 ```text
 init.lua                 Entry point and leader key
-lua/core/                Options, keymaps, terminal, LSP, autocmds
+lua/core/                Options, keymaps, terminal, LSP, autocmds, C++ runners
 lua/plugins/             Plugin settings
 lsp/                     Language-server definitions
 after/ftplugin/          Per-language settings

@@ -1,6 +1,7 @@
 local map = vim.keymap.set
 local terminal = require("core.terminal")
 local cpp_runner = require("core.cpp_runner")
+local cmake_runner = require("core.cmake_runner")
 
 -- Better defaults -----------------------------------------------------
 map("n", "Y", "y$", { desc = "Yank to end of line" })
@@ -72,6 +73,18 @@ map("n", "<leader>gS", "<cmd>FzfLua git_status<cr>", { desc = "Git Status" })
 map("n", "<leader>tt", terminal.toggle_split, { desc = "Toggle Terminal (split)" })
 map("n", "<leader>tf", terminal.toggle_float, { desc = "Toggle Terminal (float)" })
 map("n", "<leader>r", cpp_runner.run, { desc = "Compile and Run C++ File" })
+map("n", "<leader>mb", cmake_runner.build, { desc = "Build CMake Project" })
+map("n", "<leader>mr", cmake_runner.run, { desc = "Build and Run CMake Target" })
+
+vim.api.nvim_create_user_command("CMakeBuild", cmake_runner.build, {
+	desc = "Configure and build the current CMake project",
+})
+vim.api.nvim_create_user_command("CMakeRun", function(args)
+	cmake_runner.run(args.args)
+end, {
+	desc = "Build and run a CMake executable target",
+	nargs = "?",
+})
 
 -- Terminal mode
 map("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit Terminal Mode" })

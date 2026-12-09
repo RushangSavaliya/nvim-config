@@ -4,5 +4,5 @@ return {
 		fallbackFlags = { "-std=c++23" },
 	},
 	filetypes = { "c", "cpp" },
-	root_markers = { "compile_commands.json", "compile_flags.txt", ".git" },
+	root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt", ".git" },
 }
