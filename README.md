@@ -187,9 +187,17 @@ target_link_libraries(my_app PRIVATE Qt6::Widgets)
 
 On Arch, the Qt Widgets development files come from `qt6-base`; `cmake`, `clangd`, and a C++ compiler are also required. The CMake runner uses the default generator and keeps the existing `<Space>r` standalone-file workflow unchanged.
 
+## Qt Designer `.ui` files
+
+Neovim opens `.ui` files as XML, with XML Tree-sitter highlighting. This provides a text-editing workflow for Qt Designer files; it does not provide the visual Designer interface.
+
+## qmake project files
+
+Neovim recognizes `.pro` and `.pri` as qmake files, with lightweight syntax highlighting and 4-space indentation. qmake files do not get an LSP or a dedicated build/run key; use qmake's own build workflow for those projects. This overrides Neovim's default IDL detection for `.pro` files.
+
 ## What's included
 
-- **Languages:** C/C++, Lua, Bash, CSS, HTML, JavaScript, Java, JSON, Python
+- **Languages:** C/C++, Lua, Bash, CSS, HTML, XML/Qt Designer, JavaScript, Java, JSON, Python, qmake
 - **LSP:** clangd, Lua, Python, HTML/CSS, JSON, Java, Emmet
 - **Completion:** Blink (LSP, buffer, and path suggestions; not AI)
 - **Formatting:** Conform, clang-format, Stylua, Ruff, Prettier, shfmt

@@ -26,6 +26,7 @@ return {
 				"java",
 				"json",
 				"python",
+				"xml",
 			}
 
 			-- No-op if already installed; bootstraps missing parsers on fresh setups
