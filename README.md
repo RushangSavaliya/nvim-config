@@ -142,14 +142,14 @@ Then start Neovim. Plugins are installed on first launch. If Mason tools are mis
 
 Restart Neovim when it finishes. Check setup with `:checkhealth`.
 
-> Requires Neovim 0.11 or newer. Java support needs Java 21+ on `PATH`.
+> Requires Neovim 0.11 or newer. Java support needs Java 25+ on `PATH` for the current JDTLS release.
 
 ## Run a single C++ file
 
 1. Open a `.cpp` file with a `main()` function.
 2. Press **`<Space>r`**.
 
-It saves the file, compiles with `g++ -std=c++23 -Wall -Wextra`, and runs in a terminal split. The run directory is the source file's folder; the temporary executable is removed afterward. Press `Ctrl-w k` to return to the code.
+It saves the file, compiles with `g++ -std=c++20 -Wall -Wextra`, and runs in a terminal split. Compiler errors use color, stop after one primary error, and limit long template backtraces. The run directory is the source file's folder; the temporary executable is removed afterward. Press `Ctrl-w k` to return to the code. This standalone workflow targets C++20, so C++23 features such as `std::print` and `std::println` are unavailable.
 
 **Needs:** `g++` on `PATH` (provided by Arch's `base-devel`). This runner is for standalone files, not multi-file projects.
 
@@ -160,12 +160,14 @@ Open any source file inside a project containing `CMakeLists.txt`:
 - **`<Space>mb`** or `:CMakeBuild` configures into `build/` and builds the project.
 - **`<Space>mr`** or `:CMakeRun [target]` configures, builds, and runs an executable. With no target argument, it uses the project directory name; pass the CMake executable target when its name differs, e.g. `:CMakeRun my_app`.
 
-The runner enables CMake's `compile_commands.json` export. For clangd to pick up Qt include paths and compile flags, add this `.clangd` file at the project root (or merge the setting into an existing one):
+The runner enables CMake's `compile_commands.json` export. After the first **`<Space>mb`** build, clangd automatically uses `build/compile_commands.json` for CMake projects that do not have a project-level `.clangd` file. This gives it Qt include paths and compile flags. If your project already has a `.clangd`, add (or merge) this setting so clangd can find the database:
 
 ```yaml
 CompileFlags:
   CompilationDatabase: build
 ```
+
+If clangd was already running before the first build, restart it with `:lsp restart clangd` after building (or restart Neovim).
 
 A minimal Qt 6 Widgets CMake setup looks like this:
 
@@ -173,7 +175,7 @@ A minimal Qt 6 Widgets CMake setup looks like this:
 cmake_minimum_required(VERSION 3.21)
 project(my_app LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)

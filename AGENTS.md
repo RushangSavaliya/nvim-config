@@ -21,7 +21,7 @@
 ## Current single-file C++ workflow
 
 - `<Space>r` runs `lua/core/cpp_runner.lua` for an open `.cpp` file.
-- It saves the source, compiles with `g++ -std=c++23 -Wall -Wextra`, then runs the program in a terminal split with the source directory as its working directory.
+- It saves the source, compiles with `g++ -std=c++20 -Wall -Wextra`, with colored diagnostics, one primary error, and a short template backtrace, then runs the program in a terminal split with the source directory as its working directory.
 - The executable is temporary and removed after execution. `g++` must be on `PATH`.
 - The runner is for standalone files, not a replacement for the CMake workflow.
 

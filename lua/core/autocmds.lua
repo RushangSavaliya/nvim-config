@@ -65,11 +65,21 @@ autocmd("LspAttach", {
 		map("n", "<leader>cd", "<cmd>FzfLua lsp_document_diagnostics<cr>", "Document Diagnostics")
 		map("n", "<leader>cD", "<cmd>FzfLua lsp_workspace_diagnostics<cr>", "Workspace Diagnostics")
 		map("n", "<leader>D", vim.diagnostic.open_float, "Line Diagnostics")
+		local function jump_to_diagnostic(count)
+			vim.diagnostic.jump({
+				count = count,
+				on_jump = function(diagnostic, bufnr)
+					if diagnostic then
+						vim.diagnostic.open_float({ bufnr = bufnr })
+					end
+				end,
+			})
+		end
 		map("n", "[d", function()
-			vim.diagnostic.jump({ count = -1, float = true })
+			jump_to_diagnostic(-1)
 		end, "Previous Diagnostic")
 		map("n", "]d", function()
-			vim.diagnostic.jump({ count = 1, float = true })
+			jump_to_diagnostic(1)
 		end, "Next Diagnostic")
 		map("n", "<leader>ui", function()
 			vim.lsp.inlay_hint.enable(
