@@ -193,6 +193,10 @@ On Arch, the Qt Widgets development files come from `qt6-base`; `cmake`, `clangd
 
 Neovim opens `.ui` files as XML, with XML Tree-sitter highlighting. This provides a text-editing workflow for Qt Designer files; it does not provide the visual Designer interface.
 
+## JSON `.info` files
+
+Files ending in `.info` are treated as JSON, matching the game metadata manifest format provided. They get JSON syntax highlighting, Tree-sitter highlighting, and the same Prettier formatting as `.json` files. This is a local extension mapping; other `.info` formats may need a different filetype.
+
 ## qmake project files
 
 Neovim recognizes `.pro` and `.pri` as qmake files, with lightweight syntax highlighting and 4-space indentation. qmake files do not get an LSP or a dedicated build/run key; use qmake's own build workflow for those projects. This overrides Neovim's default IDL detection for `.pro` files.
